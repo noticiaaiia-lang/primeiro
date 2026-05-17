@@ -1,0 +1,31 @@
+name: stock-scanner
+version: "0.1.0"
+description: |
+  Daily stock opportunity scanner. Filters a universe of tickers using
+  quantstats risk metrics, then identifies entry/exit points using a
+  polynomial trend with adaptive volatility bands.
+
+# Tools que o plugin expõe ao agente LLM.
+# Estes nomes DEVEM bater com os passados em ctx.register_tool() no __init__.py.
+provides_tools:
+  - quant_scan
+  - curve_scan
+  - pipeline_run
+
+# Slash commands registrados.
+provides_commands:
+  - scan
+
+# Sem hooks por enquanto.
+provides_hooks: []
+
+# Dependências Python instaladas pelo Hermes quando o plugin carrega.
+requires_python:
+  - "yfinance>=0.2.40"
+  - "quantstats>=0.0.62"
+  - "pandas>=2.0"
+  - "numpy>=1.24"
+  - "pyarrow>=14"
+
+# Sem secrets — yfinance é dado público anônimo.
+requires_env: []
